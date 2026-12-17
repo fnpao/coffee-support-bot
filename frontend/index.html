@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат-бот поддержки кофейни</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="chat-app">
+        <header class="chat-header">
+            <div class="bot-info">
+                <div class="avatar">☕</div>
+                <div>
+                    <h1>Кофейня «CoffeeSupport»</h1>
+                    <span class="status">Онлайн • Виртуальный бариста</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="clearBtn" class="btn btn-light">Очистить чат</button>
+                <button id="logoutBtn" class="btn btn-outline hidden">Выйти</button>
+            </div>
+        </header>
+
+        <section id="authSection" class="auth-panel">
+            <h2>Вход в поддержку</h2>
+            <p>Зарегистрируйтесь или войдите, чтобы начать диалог с бариста</p>
+            <form id="authForm">
+                <input type="text" id="usernameInput" placeholder="Логин (от 3 символов)" required minlength="3">
+                <input type="password" id="passwordInput" placeholder="Пароль (от 4 символов)" required minlength="4">
+                <div class="auth-actions">
+                    <button type="submit" data-mode="login" class="btn btn-primary">Войти</button>
+                    <button type="submit" data-mode="register" class="btn btn-light">Регистрация</button>
+                </div>
+            </form>
+            <p id="authError" class="error-msg"></p>
+        </section>
+
+        <main id="chatSection" class="chat-body hidden">
+            <div id="chatMessages" class="messages-list"></div>
+
+            <div id="typingStatus" class="typing-indicator hidden">
+                Бот печатает...
+            </div>
+
+            <div class="quick-prompts" id="quickPrompts">
+                <button type="button" class="chip">Меню</button>
+                <button type="button" class="chip">Адрес</button>
+                <button type="button" class="chip">График работы</button>
+                <button type="button" class="chip">Акции</button>
+            </div>
+
+            <form id="chatForm" class="chat-input-form">
+                <input type="text" id="messageInput" placeholder="Напишите ваш вопрос..." autocomplete="off">
+                <button type="submit" id="sendBtn" class="btn btn-primary">Отправить</button>
+            </form>
+            <p id="chatError" class="error-msg"></p>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
